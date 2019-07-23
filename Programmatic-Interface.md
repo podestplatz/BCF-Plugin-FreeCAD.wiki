@@ -47,3 +47,15 @@ This makes it easier to explore the project by directly using `pI` in the non-GU
 ### Element modification
 
 As already mentioned, `pI` provides functions (called "modification functions" in the further discussion) to add/modify/delete elements to/in/from the data model. A modification function expects a object from a class in the data model which will be incorporated (thereby meaning the changes will be applied to the original version of the data model) into `curProject` and then be passed onto the writer module. The writer module applies the changes to the working copy of the project file on disk. If the update could not be processed by the writer module, the state of `curProject` is rolled back to the state before the function was called. 
+
+
+## View controller
+
+The associated file only contains functions that modify the state of FreeCAD's object viewer, or read the current state. It, therefore, is used in requests for applying given visualization settings, defined normally in the `viewpoint.bcfv` file. These include for example the position and orientation of the camera, or the set of objects that shall be displayed in selected mode. For a full list of available settings please consult the [BCF-specification](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation).
+
+#### 2019-07-23
+At the point of writing, this module implements the following capabilities:
+
+- Select a specified set of objects
+- Set the shape-color of a set of objects.
+- Modify the camera's position and orientation
