@@ -1,4 +1,4 @@
-Home
-Plugin Structure
-Plugin Structure: BCF-Package
-Plugin Structure: Programmatic Interface
+- [[Home|Home]]
+- Plugin Structure
+   - [[BCF-Package|BCF-Package]]
+   - [[Programmatic Interface|Programmatic-Interface]]
