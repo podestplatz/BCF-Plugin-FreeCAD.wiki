@@ -1,4 +1,5 @@
 - [[Home|Home]]
 - Plugin Structure
-   - [[BCF-Package|BCF-Package]]
+   - [[GUI|Qt-Plugin]]
    - [[Programmatic Interface|Programmatic-Interface]]
+   - [[BCF-Package|BCF-Package]]
