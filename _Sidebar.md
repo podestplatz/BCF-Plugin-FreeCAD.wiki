@@ -4,3 +4,5 @@
    - [[GUI|Qt-Plugin]]
    - [[Programmatic Interface|Programmatic-Interface]]
    - [[BCF-Package|BCF-Package]]
+- Tutorials
+   - [[GUI|GUI-Tutorial]]
