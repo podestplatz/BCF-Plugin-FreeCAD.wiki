@@ -1,4 +1,5 @@
 - [[Home|Home]]
+- [[Source Files|Source-Files]]
 - Plugin Structure
    - [[GUI|Qt-Plugin]]
    - [[Programmatic Interface|Programmatic-Interface]]
