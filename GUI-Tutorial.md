@@ -1,0 +1,1 @@
+The following paragraphs shall give you an introduction into the graphical user interface of the plugin.
