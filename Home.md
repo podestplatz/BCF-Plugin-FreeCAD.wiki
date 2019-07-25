@@ -11,7 +11,7 @@ Following graphic shall illustrate this structure:
 
 <img src="https://raw.githubusercontent.com/podestplatz/BCF-Plugin-FreeCAD/master/doc/plugin-structure.svg?sanitize=true" width="50%"/>
 
-In the following three sections I want three sections I want to describe the intended purposes of each layer and also its duties. 
+In the following three sections I want to describe the intended purposes of each layer and also its duties. 
 
 
 ### Data Model Layer
