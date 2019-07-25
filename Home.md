@@ -11,12 +11,12 @@ Following graphic shall illustrate this structure:
 
 <img src="https://raw.githubusercontent.com/podestplatz/BCF-Plugin-FreeCAD/master/doc/plugin-structure.svg?sanitize=true" width="50%"/>
 
-In the following three sections I want to describe the intended purposes of each layer and also its duties. 
+In the following three sections I want to give a short description of each layer. More detailed descriptions can be found in the associated pages. 
 
 
 ### Data Model Layer
 
-Holds a complete representation of the BCF file in memory and presents it for modification. Apart from just the classes holding only data, the Data Model also includes "interfaces" that add functionality to the data model during runtime. An example would be the `Hierarchy` interface, which provides the user of an inheriting class with the ability to generate a hierarchy of the given element, corresponding to the hierarchy the associated element has in the source XML file (but more on that on the page [BCF-Package](https://github.com/podestplatz/BCF-Plugin-FreeCAD/wiki/BCF-Package)). The source files are contained in the `./bcfplugin/rdwr`. For reading and writing the modules `reader.py` and `writer.py` are offered. `reader.py` reads a BCF file into the in-memory representation whereas `writer.py` writes updates to the BCF file. But for more detail please see the dedicated page on the `bcf` package. 
+Holds a complete representation of the BCF file in memory and presents it for modification. Apart from just the classes holding only data, the Data Model also includes "interfaces" that add functionality to the data model during runtime. An example would be the `Hierarchy` interface, which provides the user of an inheriting class with the ability to generate a hierarchy of the given element, corresponding to the hierarchy the associated XML element has in the source XML file (but more on that on the page [BCF-Package](https://github.com/podestplatz/BCF-Plugin-FreeCAD/wiki/BCF-Package)). The source files are contained in the `./bcfplugin/rdwr`. For reading and writing the modules `reader.py` and `writer.py` are offered. `reader.py` reads a BCF file into the in-memory representation whereas `writer.py` writes updates to the BCF file. But for more detail please see the dedicated page on the `bcf` package. 
 
 
 ### Interface Layer
@@ -26,7 +26,7 @@ The Interface Layer provides access to the in-memory representation of the BCF f
 
 ### Front-end Layer
 
-This layer is logically separated into two parts: the GUI part and the non-GUI part. Former is manifested in code whereas latter one is listed here just for completeness sake. The non-GUI part of this layer is in effect the direct access to the lower interface layer. It offers the ability to the user to use the plugin as either a standalone python application or inside the python console of FreeCAD.
+This layer is logically separated into two parts: the GUI part and the non-GUI part. Former is manifested in code whereas latter one is listed here just for completeness sake. The non-GUI part of this layer is in effect the direct access to the lower interface layer. It offers the user the ability to use the plugin as either a standalone python application or inside the python console of FreeCAD.
 
 **GUI Front-end Layer:** provides the Qt5 user interface to the user and lets him or her modify the contents of the BCF file through the Interface Layer. 
 
