@@ -1,5 +1,27 @@
 You made it to the wiki page of the BCF-Plugin for FreeCAD. In the following paragraphs and sections I will write about the current status of the plugin, and give an introduction to the plugin. This will hopefully help anyone trying to understand the underlying code and aid him or her in extending the functionality. 
 
+
+# BCF (BIM Collaboration Format)
+
+Before the structure of the plugin is discussed it might be useful to know what BCF actually is. The aim behind this file format is to aid the collaborative development of models of buildings. Before the introduction of BCF the collaboration often consisted of the transmission of some PDF files, and separate snapshots and so on just to communicate a concern or issue within a model. Exactly that part, the communication of issues, this format tries to tackle. 
+
+A BCF file is actually a zip file, which becomes apparent if you work with an older version of BCF. In the versions before 2.1, the extension for a BCF file was ".bcfzip", this was changed to ".bcf" sometime on the way to version 2.1 ([reference](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation#bcf-file-structure)). 
+Such a file is then internally structured into single topics. Each topic describes one issue of a building model. With it meta data are associated. For example it is possible, and a rather integral part of it, to add comments to any given topic. This shall make the communication on these issues more traceable. 
+Another great feature BCF includes are viewpoints. A viewpoint is a collection of settings that shall be applied to the object viewer in your CAD application. With these settings it is supposed to be easier for the other party to spot the issue one wants to communicate. 
+
+For a full feature set it is best if you read through the [XML documentation](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation#bcf-file-structure), all the other references I found just wanted to sell you BCF and didn't go into detail about what is possible.
+
+
+# Plugin
+
+The plugin is aimed at the free CAD software [FreeCAD](https://www.freecadweb.org/) and wants to integrate support of the BCF standard into it. Therefore, the plugin is developed as standalone application that can be started from inside FreeCAD in one of two modes: GUI and non-GUI mode. In former, a new task panel will be created in which the Qt5 application of the plugin will be shown. The non-GUI mode however, can be used either from the FreeCAD python console as well as from FreeCAD in the console. 
+
+If one just wants to explore the contents, without actually seeing anything applied to the corresponding building model, then the plugin can also be started as standalone application.
+
+In the next sections I want to give an overview of the plugin and to give a starting point for anyone wanting to extend its functionality. For that matter I am introducing the high-level structure of the plugin. This structure will be covered in more detail in three separate wiki pages.
+For people just wanting to try the plugin, a separate "Tutorial" section is available. 
+
+
 ## How is the plugin structured? 
 The plugin is structured into three layers:
 
