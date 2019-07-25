@@ -1,4 +1,4 @@
-The BCF package is contained in `./src/bcf` and comprises the whole Data Model Layer, as described in [[Home|Home]]. This page gives a clear understanding of how the Data Model is built and what specialties I implemented to make using them easier. Lastly I write about the two work horses of this package: `reader.py` and `writer.py`. 
+The BCF package is contained in `./bcfplugin/rdwr` and comprises the whole Data Model Layer, as described in [[Home|Home]]. This page gives a clear understanding of how the Data Model is built and what specialties I implemented to make using them easier. Lastly I write about the two work horses of this package: `reader.py` and `writer.py`. 
 
 ## Representing the BCF file in python
 The structure of the BCF package closely resembles the hierarchical structure of a BCF file. In the design phase I oriented myself primarily on the provided [XML Schema Definition files](https://github.com/buildingSMART/BCF-XML/tree/master/Schemas), provided by [buildingSMART](https://github.com/buildingSMART). From every complex XML type I derived a class. Every class has members that represent the children of the respective XML node. For example below you will find a simplified version of the class representing a comment: 
@@ -14,10 +14,35 @@ class Comment:
    modifiedDate: datetime
 ```
 
-In the above example `Viewpoint` represents another class, contained in the BCF package, which represents a viewpoint. Since classes with just member variables would be of little functional use, every class inherits from one or more abstract classes, which will be called interfaces from now on (although they are not actually pure interfaces, as you might know them from Java or C#). These interfaces can be found in [./src/interfaces](https://github.com/podestplatz/BCF-Plugin-FreeCAD/tree/master/src/interfaces) and following is a list with an accompanying description: 
+In the above example `Viewpoint` represents another class, contained in the BCF package, which represents a viewpoint. Since classes with just member variables would be of little functional use, every class inherits from one or more abstract classes, which will be called interfaces from now on (although they are not actually pure interfaces, as you might know them from Java or C#). These interfaces can be found in [./bcfplugin/rdwr/interfaces](https://github.com/podestplatz/BCF-Plugin-FreeCAD/tree/feature/gui/bcfplugin/rdwr/interfaces) and following is a list with an accompanying description: 
 
-- **XMLName**: Provides every implementing class with the member variable `xmlName`. This variable shall be set to the name of the XML node the respective class represents. In addition to this member variable, every inheriting class is supposed to implement `XMLName.getEtElement()`. This function takes on an object of type `xml.etree.ElementTree.Element` and fills it with the content of its member variables in order to return the modified version again. At the end of execution of this function the argument shall be a precise representation of the class and its members in XML form. 
-- **Hierarchy**: Provides every inheriting class with the member `containingObject`. This member variable is supposed to be set to reference the object that contains an instance of the class. For example: an instance of `Markup` contains a list of instances of `Comment`. Therefore in every instance of `Comment` `containingObject` is set to reference the instance of `Markup`. In addition to the inherited member, `Hierarchy` provides a convenience function `getHierarchyList()` that iteratively goes up the chain and stores every `containingObject` in a list until it reaches the top. This list is then returned. The topmost element of the so constructed hierarchy is an object of type `Project`. `Project` directly represents the contents of `project.bcfp` and a list with all topics contained in the project/BCF file.
+- **XMLName**: Provides every implementing class with the member variable `xmlName`. This variable shall be set to the name of the XML node the respective class represents. If, in the constructor of the implementing class, the constructor of `XMLName` is not passed a name then the name of the class is written to `xmlName`. To clarify consider the code example below showing initialization code of `XMLName`.
+In addition to this member variable, every inheriting class is supposed to implement `XMLName.getEtElement()`. This function takes on an object of type `xml.etree.ElementTree.Element` and fills it with the content of its member variables in order to return the modified version again. At the end of execution of this function the argument shall be a precise representation of the class and its members in XML form. 
+    ```python
+    class XMLName:
+         def __init__(self, name=""):
+             if name == "":
+                 name = self.__class__.__name__
+             self.xmlName = name
+    ```
+
+- **Hierarchy**: Provides every inheriting class with the member `containingObject`. This member variable is supposed to be set to reference the object that contains an instance of the class. For example: an instance of `Markup` contains a list of instances of `Comment`. Therefore in every instance of `Comment` `containingObject` is set to reference the instance of `Markup`. In addition to the inherited member, `Hierarchy` provides a convenience function `getHierarchyList()` that iteratively goes up the chain and stores every `containingObject` in a list until it reaches the top. This list is then returned. The topmost element of the so constructed hierarchy is an object of type `Project`. `Project` directly represents the contents of `project.bcfp` and a list with all topics contained in the project/BCF file. The code example below shall illustrate the behavior of Hierarchy based on two classes `A` and `B`, where an object of `B` is stored inside `A`. 
+    ```python
+    class A(Hierarchy):
+        def __init__(self, obj):
+            Hierarchy.__init__(self, None)
+            self.child = obj
+            self.child.containingObject = self
+
+    class B(Hierarchy):
+        def __init__(self):
+            Hierarchy.__init__(self, None)
+
+    b = B()
+    a = A(b)
+    b.getHierarchyList()
+    #Result: [<class B 0xFFFFFFFF>, <class A 0xFFFFFFFF>]
+    ```
 - **Identifiable**: This interface is inherited by nearly every class, and provides every object with a unique `id`. This `id` is created upon creation of the object, and is not supposed to be changed during the lifetime of the object. Even if a deep copy of the object is created, the value of `id` shall stay the same. This enables efficient search algorithms that start at the top (`Project`) and search the whole data model for an object matching the supplied `id`.
 - **XMLIdentifiable**: Apart from `Identifiable` this interface is only implemented by classes that represent XML nodes that are identified by the `Guid` attribute. These nodes are:
     - `Comment`
