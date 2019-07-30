@@ -6,3 +6,4 @@
    - [[BCF-Package|BCF-Package]]
 - Tutorials
    - [[GUI|GUI-Tutorial]]
+- [[Privacy|Privacy]]
