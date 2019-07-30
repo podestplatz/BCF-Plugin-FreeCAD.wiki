@@ -1,4 +1,5 @@
 - [[Home|Home]]
+- [[Privacy|Privacy]]
 - [[Source Files|Source-Files]]
 - Plugin Structure
    - [[GUI|Qt-Plugin]]
@@ -6,4 +7,3 @@
    - [[BCF-Package|BCF-Package]]
 - Tutorials
    - [[GUI|GUI-Tutorial]]
-- [[Privacy|Privacy]]
