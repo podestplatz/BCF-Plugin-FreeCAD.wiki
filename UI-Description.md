@@ -1,4 +1,4 @@
-## General description of the UI
+# General description of the UI
 
 The intention behind the design of the plugin was to make it streamlined and intuitive. For this reason it is that only one option is given the user right after the launch of the plugin: to open a BCF file. Has a file been selected, the remaining parts of the GUI are shown. The UI is separated into groups, which are shown and hidden depending on the state of the application. For example the initial screen is comprised of just one small part of the whole UI which is always shown. It is called "project-group". 
 
@@ -10,10 +10,21 @@ As already mentioned above, there are some general concepts tat go through the c
 Issuing a double click starts an action that either provides means to change the data model of the plugin or modifies the object view of FreeCAD. For example: is a comment double clicked, or a table element in the topic metrics window, an editor opens, enabling the modification of that particular value in the data model. 
 The third and last concept is the one of submission of modified or new data. In an editor, if finished with the data entry, [Enter] starts the submission. Before the first modification can be submitted, the plugin asks for an E-Mail address of the author. It can be left empty. This is done to keep information about who was the last person that edited a comment or topic. If no author will be given and an already modified comment or topic is about to be modified once more the previous modifier's E-Mail address will be deleted. This prevents users from masquerading their changes as someone else's.
 
-## UI Elements
+# UI Elements
 
-TODO: write about the behavior of each element.
+![Starting window](https://raw.githubusercontent.com/podestplatz/BCF-Plugin-FreeCAD/master/tutorial-screenshots/no-topic-selected.jpg)
+
+This is what the plugin looks like right after a file was opened. It shall serve as base for a description of the UI elements. 
+So in the top you will see the project group. Besides the possibility of opening another file it also lets you save the current state of the project. 
+
+Below comes the topic group. Here the user is presented with a combobox that offers to select one topic from the ones specified inside the BCF file. If a topic has been selected an additional button appears in this group, it is labeled "Details". When pressed it opens another window showing all the information in lists associated with a topic. 
+
+The third group is the comment group, which is the most advanced one. As soon as a topic is selected, the corresponding comments are loaded and displayed ordered after their creation date and time. Comments, whose text is displayed in blue, reference a viewpoint. To know which viewpoint is linked to such a comment, it can be selected and the linked viewpoint will be also selected automatically. Ordinary comments are colored black. Apart from the text, a comment element also shows the date of last modification and the E-Mail address of the person last modified it (note: in this context, creation also counts as a modification). These two meta data sets are separated from the comment text by a vertical gray line and appear both in the same row. 
+A double click on one comment opens a drop-in text field with the comment text prefilled. Modifications can then be submitted by pressing [Enter]. To add a completely new comment, you can utilize the text field below the comments list. The text entered here directly corresponds to the comment's text itself. The metadata to the comment (creation date and creation author) get filled in automatically. Before the first modification or the first new comment is submitted, you are asked to enter your E-Mail address. For privacy reasons, this can also be left empty. 
+
+After the comment group the last group follows. The snapshot group. The naming is unfortunate, since it does not only display snapshots. Anyway, per default in this group a horizontal list of all the snapshots associated with a topic (at most three, however, due to space reasons) is shown. To see a snapshot in its full resolution it can be double clicked, this results in a new window opened with the snapshot picture in its original resolution. 
+The combobox above the snapshot list lets you switch from snapshots to a list of viewpoints. In the viewpoints list, a double click has the effect of applying the underlying settings to FreeCAD's object viewer. To reset the viewer to its original state, a reset button appears after the application and disappears after being pressed.  
 
 ## Design choices
 
-TODO: write about the menu situation.
+The most significant design choice taken was the one to omit a menu bar in the plugin. It was done, because the plugin itself is intended to be integrated into FreeCAD which already sports a menubar. A second one would just be confusing. However the additional menu options could also be integrated into the existing menubar of FreeCAD, but then this should be mentioned some time during startup of the plugin, otherwise this also would lead to confusion.
