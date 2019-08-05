@@ -27,4 +27,4 @@ The combobox above the snapshot list lets you switch from snapshots to a list of
 
 ## Design choices
 
-The most significant design choice taken was the one to omit a menu bar in the plugin. It was done, because the plugin itself is intended to be integrated into FreeCAD which already sports a menubar. A second one would just be confusing. However the additional menu options could also be integrated into the existing menubar of FreeCAD, but then this should be mentioned some time during startup of the plugin, otherwise this also would lead to confusion.
+The most significant design choice taken was the one to omit a menu bar in the plugin. It was done, because the plugin itself is intended to be integrated into FreeCAD which already sports a menubar. A second menubar would add  confusion. However the additional menu options could also be integrated into the existing menubar of FreeCAD, but then this should be mentioned some time during startup of the plugin, otherwise this also would lead to confusion.
