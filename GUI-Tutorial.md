@@ -40,6 +40,7 @@ The following screenshot shows a resized version of the plugin.
 The above screenshot not only gives a good view of the comment elements but also shows a delete button on the right side of one comment. This delete button will show up over the comment the mouse is hovering over. A press of this button will delete the corresponding comment.
 
 **Note:** The first comment is painted in blue! This means that linked to that comment is a viewpoint. Selecting such a comment will automatically also select the corresponding viewpoint in the viewpoints list (see below).
+
 <img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/viewpoint_auto_selection.gif" width="40%"/>
 
 #### Adding/Modifying comments
