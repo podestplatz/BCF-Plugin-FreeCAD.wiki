@@ -65,3 +65,20 @@ It, however, actually not only shows snapshots associated with the opened topic,
 The screenshot below shows the viewpoints list: 
 
 <img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/viewpoints-list.jpg" width="40%" alt="Viewpoints list"/>
+
+### Topic Metrics
+
+The topic metrics window can be opened by clicking the details button in the upper right corner of the plugin. It becomes available as soon as some topic has been selected. 
+What you are presented with is the following window: 
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/topic-metrics.jpg" width="40%" alt="Topic metrics"/>
+
+The first list you see is a compilation of all the members of a topic that contain an integral value (e.g. only some text or a number etc.). Some values in the right column are greyed out, this is due to the fact that these values shall and cannot be edited by the user. These are set automatically by the plugin itself or are not up to modification.
+All other values can be edited in the same manner as comments. Just double clicking and entering the new value. 
+
+The second list, which is not shown in the above screenshot, contains a table with two columns displaying additional documents. The first column contains the description or name of the document, the second column contains the path to the document.
+
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/topic-metrics-docs.jpg" width="40%" alt="Additional document references"/>
+
+Names in the first column are displayed in blue if they are found on the local system, with the given path. A double click on these entries opens the file with the standard application of the system. If however the path of the document is more interesting it can be copied also with a double click. 
+
+The third list, which is empty in both above screenshots, contains only a list of topics that are related to the currently selected one.
