@@ -12,7 +12,7 @@ The third and last concept is the one of submission of modified or new data. In 
 
 # UI Elements
 
-![Starting window](https://raw.githubusercontent.com/podestplatz/BCF-Plugin-FreeCAD/master/tutorial-screenshots/no-topic-selected.jpg)
+<img src="https://raw.githubusercontent.com/podestplatz/BCF-Plugin-FreeCAD/master/tutorial-screenshots/no-topic-selected.jpg" width="40%" alt="Starting window"/>
 
 This is what the plugin looks like right after a file was opened. It shall serve as base for a description of the UI elements. 
 So in the top you will see the project group. Besides the possibility of opening another file it also lets you save the current state of the project. 
