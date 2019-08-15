@@ -83,3 +83,23 @@ The second list, which is not shown in the above screenshot, contains a table wi
 Names in the first column are displayed in blue if they are found on the local system, with the given path. A double click on these entries opens the file with the standard application of the system. If however the path of the document is more interesting it can be copied also with a double click. 
 
 The third list, which is empty in both above screenshots, contains only a list of topics that are related to the currently selected one.
+
+
+### Creating New Projects
+
+Now that we know how to explore the contents of a BCF file it is time to start creating new BCF files! The option to create a new BCF file is only available right after the start of the plugin. It presents itself to us via the "Create" button right below the "Open" button. 
+If pressed a new dialog window opens requesting a name for the new project: 
+
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/new-project.jpg" width="40%" alt="New project dialog"/>
+
+After the name is submitted, a new temporary working directory is created for the new project. At the same time the plugin opens the project and displays its contents, as it would if an existing BCF file would have been opened. Since we just created the project, not really much is present right now. 
+
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/new-project-landing.jpg" width="40%" alt="New project landing page"/>
+
+The only action that can be done right now is to create a new topic. A click on the "Add-Topic" button opens the "New Topic" dialog window. The required fields are marked with '(*)'. Apart from the topic title, nothing is required, so it can be left empty. 
+
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/new-topic.jpg" width="40%" alt="New Topic dialog"/>
+
+If we submit the new topic we get back to the same view we had after creating the project, but now the list shows our new topic too! Now it can be used as any other topic. 
+
+<img src="https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/tutorial-screenshots/new-topic-selected.jpg" width="40%" alt="Selected new topic"/>
