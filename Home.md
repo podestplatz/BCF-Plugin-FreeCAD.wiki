@@ -3,31 +3,28 @@ You made it to the wiki page of the BCF-Plugin for FreeCAD. In the following par
 
 # BCF (BIM Collaboration Format)
 
-Before the structure of the plugin is discussed it might be useful to know what BCF actually is. The aim behind this file format is to aid the collaborative development of models of buildings. Before the introduction of BCF the collaboration often consisted of the transmission of some PDF files, and separate snapshots and so on just to communicate a concern or issue within a model. Exactly that part, the communication of issues, this format tries to tackle. 
+Before the structure of the plugin is discussed it might be useful to know what BCF actually is. The aim behind this file format is to aid the collaborative development of models of buildings. Before the introduction of BCF the collaboration often consisted of the transmission of some PDF files, and separate snapshots and so on just to communicate a concern or issue with a model. Exactly that part, the communication of issues, this format tries to tackle. 
 
 A BCF file is actually a zip file, which becomes apparent if you work with an older version of BCF. In the versions before 2.1, the extension for a BCF file was ".bcfzip", this was changed to ".bcf" sometime on the way to version 2.1 ([reference](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation#bcf-file-structure)). 
 Such a file is then internally structured into single topics. Each topic describes one issue of a building model. With it meta data are associated. For example it is possible, and a rather integral part of it, to add comments to any given topic. This shall make the communication on these issues more traceable. 
 Another great feature BCF includes are viewpoints. A viewpoint is a collection of settings that shall be applied to the object viewer in your CAD application. With these settings it is supposed to be easier for the other party to spot the issue one wants to communicate. 
 
-For a full feature set it is best if you read through the [XML documentation](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation#bcf-file-structure), all the other references I found just wanted to sell you BCF and didn't go into detail about what is possible.
+For a more detailed description of BCF I suggest you read through the [XML documentation](https://github.com/BuildingSMART/BCF-XML/tree/master/Documentation#bcf-file-structure), all the other references I found just wanted to pitch you BCF and didn't go into detail about what is possible.
 
 
 # Plugin
 
-The plugin is aimed at the free CAD software [FreeCAD](https://www.freecadweb.org/) and wants to integrate support of the BCF standard into it. Therefore, the plugin is developed as standalone application that can be started from inside FreeCAD in one of two modes: GUI and non-GUI mode. In former, a new task panel will be created in which the Qt5 application of the plugin will be shown. The non-GUI mode however, can be used either from the FreeCAD python console as well as from FreeCAD in the console. 
+The plugin is aimed at the free CAD software [FreeCAD](https://www.freecadweb.org/) and wants to integrate support for the BCF standard into it. Therefore, the plugin is developed as standalone application that can be started from inside FreeCAD in one of two modes: GUI and non-GUI mode. In former, a new task panel will be created in which the Qt5 application of the plugin will be shown. The non-GUI mode however, can be used either from the FreeCAD python console as well as from FreeCAD in the console. 
 
-If one just wants to explore the contents, without actually seeing anything applied to the corresponding building model, then the plugin can also be started as standalone application.
-
-In the next sections I want to give an overview of the plugin and to give a starting point for anyone wanting to extend its functionality. For that matter I am introducing the high-level structure of the plugin. This structure will be covered in more detail in three separate wiki pages.
+In the next sections I want to give an overview of the plugin and a starting point for anyone wanting to extend its functionality. For that matter I am introducing the high-level structure of the plugin. This structure will be covered in more detail in three separate wiki pages.
 For people just wanting to try the plugin, a separate "Tutorial" section is available. 
-
 
 ## How is the plugin structured? 
 The plugin is structured into three layers:
 
- - [[Front-end|Qt-Plugin]] (separated into GUI front-end mode and Non-GUI front-end mode)
- - [[Interfacing between first and third layer|Programmatic-Interface]]
- - [[Data model layer|BCF-Package]].
+ 1. [[Front-end|Qt-Plugin]] (separated into GUI front-end mode and Non-GUI front-end mode)
+ 2. [[Interfacing between first and third layer|Programmatic-Interface]]
+ 3. [[Data model layer|BCF-Package]].
 
 Following graphic shall illustrate this structure:
 
@@ -55,6 +52,23 @@ This layer is logically separated into two parts: the GUI part and the non-GUI p
 ***
 
 ## What is the current status? 
+
+#### 2019-08-19
+All layers are finished, and the first major version is released. Features implemented in the GUI layer: 
+  - Opening & creating projects
+  - Opening & creating topics
+  - Showing details of an opened topic
+  - Opening files with a double click if they are present on disk
+  - Adding/modifying and deleting comments
+  - Viewing associated snapshots and opening them in original resolution
+  - Viewing of associated viewpoints, as well as applying them to the object view
+
+The non-GUI layer (i.e.: the interface) sports a more complete implementation of the BCF standard. Here a list of what still missing: 
+  - Integration of BIMSnippets
+  - Optimization rules when adding viewpoints
+  - Adding only a selection of components during the creation of a viewpoint
+  - Integration of ViewSetupHints
+  - Integration of Bitmaps
 
 #### 2019-07-23
 The bottom most layer (Data Layer) is finished, although one can never be sure of the complete absence of bugs. The middle layer offers basic update capabilities (add/modify/delete) of the data model to the user, and is able to apply viewpoint settings to the currently open view of FreeCAD using the [coin3D-library](https://bitbucket.org/Coin3D/coin/wiki/Home). However, I am not so sure about the application of the camera settings, specifically I doubt that the mathematics behind it is correct.
