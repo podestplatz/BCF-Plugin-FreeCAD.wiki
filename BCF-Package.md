@@ -1,4 +1,4 @@
-The BCF package is contained in `./bcfplugin/rdwr` and comprises the whole Data Model Layer, as described in [[Home|Home]]. This page gives a clear understanding of how the Data Model is built and what specialties I implemented to make using them easier. Lastly I write about the two work horses of this package: `reader.py` and `writer.py`. 
+The BCF package is contained in `./bcfplugin/rdwr` and comprises the whole Data Model Layer, as described in [[Home|Home]]. This page gives a clear understanding of how the Data Model is built and what specialties were implemented to make using them easier. Lastly I write about the two work horses of this package: `reader.py` and `writer.py`. 
 
 ## Representing the BCF file in python
 The structure of the BCF package closely resembles the hierarchical structure of a BCF file. In the design phase I oriented myself primarily on the provided [XML Schema Definition files](https://github.com/buildingSMART/BCF-XML/tree/master/Schemas), provided by [buildingSMART](https://github.com/buildingSMART). From every complex XML type I derived a class. Every class has members that represent the children of the respective XML node. For example below you will find a simplified version of the class representing a comment: 
@@ -58,7 +58,7 @@ In addition to this member variable, every inheriting class is supposed to imple
     - `MODIFIED`: the value of an object in this state was changed. **BUT** this state is not transitive. Therefore if a `Comment` was changed the instance of `Comment` will be in state `MODIFIED` but its `containingObject`, of type `Markup`, will not. It actually is a bit more complex than that, but this will be explained shortly.
 
 ### Representation of Simple Slements and Attributes
-Although it might seam pretty intuitive to represent simple XML nodes (like `Author` of a `Comment`) as atomic member variables inside the respective class, that is not the way I chose to do in the end. Every representation of a simple XML node or a XML attribute is itself an instance of `SimpleElement` or `Attribute` respectively. Both of these classes are defined inside `project.py`. This kind of representation of the simplest XML nodes/attributes offers the advantage of also being able to maintain a state, assign a XML name and assign each such object its own unique `id`. The value of `xmlName` of an instance of `SimpleElement` or `Attribute` thereby is either the tag of the XML node or the name of the attribute it represents. This enables a more fine grained approach to updating the BCF file and avoids duplication of bookkeeping code (like the name of the XML element a class member is serialized to).
+Although it might seam pretty intuitive to represent simple XML nodes (like `Author` of a `Comment`) as atomic member variables inside the respective class, that is not the way chosen in the end. Every representation of a simple XML node or a XML attribute is itself an instance of `SimpleElement` or `Attribute` respectively. Both of these classes are defined inside `project.py`. This kind of representation of the simplest XML nodes/attributes offers the advantage of also being able to maintain a state, assign a XML name and assign each such object its own unique `id`. The value of `xmlName` of an instance of `SimpleElement` or `Attribute` thereby is either the tag of the XML node or the name of the attribute it represents. This enables a more fine grained approach to updating the BCF file and avoids duplication of bookkeeping code (like the name of the XML element a class member is serialized to).
 
 The integration of members of type `SimpleElement` or `Attribute` is hidden from the user of these classes. At time of instantiation, the constructor receives values of integral types, for these members. In the constructor these values are wrapped inside an instance of `SimpleElement` or `Attribute` respectively. Every such class is supposed to also implement properties for every member of type `SimpleElement` or `Attribute`, providing an easy way to access the value stored inside these objects. Further, the names of the members shall be prefixed with '_', whereas the name of the accompanying property shall be the same name without the prefix. Following a trimmed version of the class `Comment` again: 
 
@@ -86,8 +86,11 @@ class Comment:
 
 ### Representation of Viewpoints
 
-Like all other complex elements, viewpoints are represented by a hierarchy of classes. The difference, however, is that according to the documentation [viewpoints are immutable](https://github.com/buildingSMART/BCF-XML/tree/master/Documentation#viewpoints). This fact removes the necessity of maintaining a state for every class representing just part of the viewpoint. In more detail the reasons being for one, that since a viewpoint can't be modified, no object can be modified by itself (here object refers to an object representing part of a viewpoint, like an instance of `Point` for example); and for the other only a complete viewpoint can be added and deleted therefore, again, no dedicated state has to be maintained for an object, other than an instance of `Viewpoint` itself. Thus only `Viewpoint` inherits from `State`.
+Like all other complex elements, viewpoints are represented by a hierarchy of classes. The difference, however, is that according to the documentation [viewpoints are immutable](https://github.com/buildingSMART/BCF-XML/tree/master/Documentation#viewpoints). This fact removes the necessity of maintaining a state for every class representing just part of the viewpoint. In more detail the reasons being:
+  1. since a viewpoint can't be modified, no object can be modified by itself (here object refers to an object representing part of a viewpoint, like an instance of `Point` for example); 
+  2. and only a complete viewpoint can be added and deleted therefore, again, no dedicated state has to be maintained for a single object, other than an instance of `Viewpoint` itself. 
 
+Thus only `Viewpoint` inherits from `State`.
 For the same reasons, only `Viewpoint` itself implements `Identifiable`. 
 
 ***
@@ -116,9 +119,9 @@ The general approach to reading such a file is comprised of the following steps:
 3. reading `project.bcfp` and all the topic directories with its contents into the data model
 
 Before however an XML file (e.g.: `viewpoint.bcfv` or `markup.bcf`) is read in it is verified by the python package [xmlschema](https://pypi.org/project/xmlschema/). The library contained in this package takes a XSD file and then tries to decode/validate the supplied XML file. During runtime the reader checks whether the schema files (XSD files) are already present on disk, if not it tries to download them from the [buildingSMART/BCF-XML](https://github.com/buildingSMART/BCF-XML/tree/master/Schemas) repository. 
-If `xmlschema` could decode/validate a file, it returns the contents as a python dictionary. For parsing the contents of the dictionaries filling the data model with its contents `reader.py` utilises `build*()` functions. For more information on these functions please refer to the code documentation in [reader.py](https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/src/bcf/reader.py).
+If `xmlschema` could decode/validate a file, it returns the contents as a python dictionary. For parsing the contents of the dictionaries filling the data model with its contents `reader.py` utilises `build*()` functions. For more information on these functions please refer to the code documentation in [reader.py](https://github.com/podestplatz/BCF-Plugin-FreeCAD/blob/master/bcfplugin/rdwr/reader.py).
 
-The, in step 1, extracted zip file, stays in the temporary directory during the lifetime of the plugin, and gets automatically deleted after the plugin is closed (the cleanup is managed safely by python's [tempfile-package](https://docs.python.org/3/library/tempfile.html).
+The, in step 1, extracted zip file, stays in the temporary directory during the lifetime of the plugin. It gets created using [tempfile-package](https://docs.python.org/3/library/tempfile.html). Every file and directory created during the lifetime is prefixed with "bcfplugin_". This prefix is then used to remove all files in the temporary directory at plugin-startup that remained from a previous execution of the plugin. 
 
 All these steps are taken care of by the function `reader.readBcfFile()`. It takes on the path of the BCF file to read in and at the end returns an instance of type `Project` that contains all decodable data. 
 
@@ -152,12 +155,14 @@ However, this example shall only serve as aid to understanding the `writer`-modu
 
 In the context of `writer.py` an update is a tuple consisting of (1) a deep copy of the whole data model from the time when the update was issued, (2) a reference of the object that has to be updated and (3) the value the object had before the update. Latter element is only set if the update is a modification to an object, and is `None` if the object shall be added or deleted. 
 In addition to these two lists `writer.py` exports two functions: 
-- `addUpdate()`: appends the supplied update to `projectUpdates`
+- `addProjectUpdate()`: appends the supplied update to `projectUpdates`
 - `processProjectUpdates()`: processes the list `projectUpdates`, beginning at the oldest element. If an update could not be processed then this function returns the copy of the data model that is erroneous. 
+
+**Note**: For modifying the data model functions provided by `pI.py` should be used instead of directly interfacing with the `writer.py`-module!
 
 ### Update Approach
 Therefore `writer.py` implements an in-place-update approach to writing a BCF file. The reason this type of making changes persistent was chosen in favor of just serializing the whole data model at one point in time stems from the following problem: 
 
     BCF files are not guaranteed to comply with the XSD files to 100%.
 
-This problem led to the problem of how to edit such files, and make them accessible to the user. It was clear that elements and attributes that could not be decoded/validated also won't be stored in the data model. Thus they only reside inside the extracted BCF file. Theses elements or attributes, however, could still hold valuable information the creator and user don't want to get lost. The in-place-update approach preserves these not decodable/validatable elements by not overwriting them, as would the other approach do.
+This problem led to the problem of how to edit such files, and make them accessible to the user. It was clear that elements and attributes that could not be decoded/validated also won't be stored in the data model. Thus they only reside inside the extracted BCF file. These elements or attributes, however, could still hold valuable information the creator and user don't want to get lost. The in-place-update approach preserves these not decodable/validatable elements by not overwriting them, as would the other approach do.
